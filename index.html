@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Automatize Academy - Escola prática em Automação e TI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #52606A;
+      --secondary: #1E88E5;
+      --bg-light: #F7F8FA;
+      --bg-dark: #111827;
+      --text-main: #111827;
+      --muted: #9CA3AF;
+      --radius-lg: 16px;
+      --max-width: 1120px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background: var(--bg-light);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header / NAV */
+    header {
+      /*position: sticky;*/
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 248, 250, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .foto-instrutor {
+      width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.6rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--primary);
+    }
+
+    .brand-text-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .brand-text-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+    }
+
+    .nav-links a {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      transition: background 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(82, 96, 106, 0.12);
+    }
+
+    .nav-cta {
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: #fff;
+      font-weight: 500;
+      font-size: 0.86rem;
+    }
+
+    /* Layout helpers */
+    .section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 3rem 1.25rem;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      font-size: 0.96rem;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .tagline {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.9rem 1.7rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--secondary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: #1565c0;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(21, 101, 192, 0.3);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.9rem 1.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(82, 96, 106, 0.5);
+      background: transparent;
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(82, 96, 106, 0.06);
+    }
+
+    /* HERO */
+    .hero-wrapper {
+      background: radial-gradient(circle at top left, #E0ECFF 0, #F7F8FA 40%, #F7F8FA 100%);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+      padding-top: 2rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.1rem, 3vw + 1rem, 2.8rem);
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-highlight {
+      color: var(--secondary);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      border-radius: 999px;
+      padding: 0.3rem 0.7rem;
+      background: #fff;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #4b5563;
+    }
+
+    .hero-list {
+      list-style: none;
+      margin-bottom: 1.4rem;
+      font-size: 0.95rem;
+    }
+
+    .hero-list li {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-list span {
+      color: var(--secondary);
+      margin-top: 0.15rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.4rem 1.6rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+    }
+
+    .hero-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(30, 136, 229, 0.08);
+      color: var(--secondary);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .hero-code {
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.78rem;
+      background: #020617;
+      color: #e5e7eb;
+      border-radius: 12px;
+      padding: 1rem;
+      overflow-x: auto;
+    }
+
+    .hero-code-comment {
+      color: #6b7280;
+    }
+
+    .hero-box-footer {
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    /* Section: Dor / Benefícios */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.5rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .card-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-text {
+      font-size: 0.92rem;
+      color: #4b5563;
+      margin-bottom: 0.7rem;
+    }
+
+    .list-check {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .list-check li {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .list-check li span.check {
+      color: #16a34a; /* verde */
+    }
+
+    .list-check li span.x {
+      color: #dc2626; /* vermelho */
+    }
+
+    /* Para quem é */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .pill-outline {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(82, 96, 106, 0.4);
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    /* Módulos */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.3rem;
+    }
+
+    .module {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.9rem;
+    }
+
+    .module-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--secondary);
+      margin-bottom: 0.3rem;
+    }
+
+    .module-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .module p {
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    /* Bônus / O que inclui */
+    .includes {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: flex-start;
+    }
+
+    .includes-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .includes-list li {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .includes-list span {
+      color: #16a34a;
+      margin-top: 0.1rem;
+    }
+
+    .bonus-tag {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: #16a34a;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .bonus-card {
+      background: #ecfdf5;
+      border-radius: 14px;
+      border: 1px solid #bbf7d0;
+      padding: 1rem 1.2rem;
+      font-size: 0.9rem;
+      color: #166534;
+    }
+
+    /* Instrutor */
+    .instructor {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 0.75fr);
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .instructor-photo {
+      width: 100%;
+      max-width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1E88E5, #52606A);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e5e7eb;
+      font-size: 1.8rem;
+      font-family: 'Montserrat', sans-serif;
+      margin: 0 auto;
+    }
+
+    .instructor-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .instructor-role {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .instructor p {
+      font-size: 0.92rem;
+      color: #4b5563;
+      margin-bottom: 0.4rem;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .faq-q {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      font-size: 0.92rem;
+    }
+
+    .faq-a {
+      color: #4b5563;
+      font-size: 0.88rem;
+    }
+
+    /* Pricing / Oferta */
+    .pricing-section {
+      background: var(--bg-dark);
+      color: #e5e7eb;
+    }
+
+    .pricing-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 3rem 1.25rem 3.3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .pricing-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .pricing-subtitle {
+      font-size: 0.96rem;
+      color: #9ca3af;
+      margin-bottom: 1.6rem;
+    }
+
+    .pricing-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .pricing-list li {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .pricing-list span {
+      color: #22c55e;
+      margin-top: 0.1rem;
+    }
+
+    .price-card {
+      background: #020617;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 1.4rem 1.5rem;
+    }
+
+    .price-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin-bottom: 0.4rem;
+    }
+
+    .price-main {
+      font-size: 2.1rem;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 0.3rem;
+    }
+
+    .price-installments {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 0.8rem;
+    }
+
+    .price-old {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      text-decoration: line-through;
+      margin-bottom: 0.2rem;
+    }
+
+    .price-note {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 0.7rem;
+    }
+
+    .price-cta {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .btn-price {
+      width: 100%;
+      justify-content: center;
+      background: #22c55e;
+    }
+
+    .btn-price:hover {
+      background: #16a34a;
+    }
+
+    /* CTA final */
+    .cta-final {
+      text-align: center;
+      padding-top: 2rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .cta-final p {
+      font-size: 0.95rem;
+      color: #4b5563;
+      margin-top: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 1.4rem 1.25rem 1.8rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #f9fafb;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    /* =============================
+       ANIMAÇÕES DE APARIÇÃO
+       ============================= */
+    .fade-up,
+    .fade-left,
+    .fade-right,
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-left {
+      transform: translateX(-40px);
+    }
+
+    .fade-right {
+      transform: translateX(40px);
+    }
+
+    .fade-in {
+      transform: scale(0.96);
+    }
+
+    .show {
+      opacity: 1 !important;
+      transform: translateX(0) translateY(0) scale(1) !important;
+    }
+
+    .brand-logo-img {
+      height: 40px;       /* ajuste conforme seu gosto */
+      width: auto;        /* mantém proporção */
+      display: block;
+    }
+
+    /* Responsivo */
+    @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .grid-2,
+      .includes,
+      .instructor,
+      .pricing-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .modules-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <img src="img/loog-png.png" alt="Logo Automatize Academy" class="brand-logo-img">
+      <div>
+        <div class="brand-text-title">Automatize Academy</div>
+        <div class="brand-text-sub">Escola prática em Automação e TI</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <!-- <a href="#inicio">Início</a>
+      <a href="#para-quem">Para quem é</a>
+      <a href="#conteudo">Conteúdo</a>
+      <a href="#inclui">O que você recebe</a>
+      <a href="#instrutor">Instrutor</a>
+      <a href="#faq">FAQ</a>-->
+      <a href="#oferta" class="nav-cta">Quero me inscrever</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero-wrapper" id="inicio">
+  <section class="section hero">
+    <div>
+      <div class="tagline fade-up">Automação prática para a vida real</div>
+      <h1 class="hero-title fade-up">
+        Aprenda a <span class="hero-highlight">automatizar tarefas no trabalho</span>
+        usando Python mesmo se você ainda não programa.
+      </h1>
+      <p class="hero-subtitle fade-up">
+        A Automatize Academy é uma escola prática em Automação e TI focada em
+        tirar você das tarefas manuais e te colocar no controle dos processos.
+      </p>
+
+      <div class="hero-badges fade-up">
+        <span class="badge">Automação com Python</span>
+        <span class="badge">Foco em rotinas reais</span>
+      </div>
+
+      <ul class="hero-list fade-up">
+        <li><span>•</span> Pare de copiar e colar dados manualmente entre planilhas e sistemas.</li>
+        <li><span>•</span> Crie automações que fazem logins, preenchem formulários e baixam relatórios sozinhas.</li>
+        <li><span>•</span> Construa um portfólio de projetos reais para turbinar sua carreira.</li>
+      </ul>
+
+      <div class="hero-ctas fade-up">
+        <a href="#oferta" class="btn-primary">Quero automatizar meu trabalho →</a>
+        <a href="#conteudo" class="btn-outline">Ver o que vou aprender</a>
+      </div>
+
+      <div class="hero-note fade-up">
+        Aulas diretas ao ponto, sem enrolação, com foco em eficiência e aplicação prática.
+      </div>
+    </div>
+
+    <div class="hero-box fade-left">
+      <div class="hero-box-header">
+        <span>Exemplo de automação</span>
+        <span class="hero-pill">Python + Selenium</span>
+      </div>
+      <div class="hero-code">
+<pre><code><span class="hero-code-comment"># Faz login no sistema e baixa o relatório automaticamente</span>
+from selenium import webdriver
+
+driver = webdriver.Chrome()
+driver.get("https://sistema-empresa.com/login")
+
+driver.find_element("id", "user").send_keys("seu_usuario")
+driver.find_element("id", "password").send_keys("sua_senha")
+driver.find_element("id", "btnLogin").click()
+
+<span class="hero-code-comment"># acessa área de relatórios → aplica filtros → download</span>
+driver.get("https://sistema-empresa.com/relatorios")
+# ... filtros ...
+# ... download automático ...
+
+print("Relatório baixado com sucesso ✅")
+</code></pre>
+      </div>
+      <div class="hero-box-footer">
+        Você vai aprender passo a passo a construir automações como essa e adaptar para a sua realidade.
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- DOR / BENEFÍCIO -->
+<section class="section" id="dor">
+  <div class="grid-2">
+    <div class="card fade-right">
+      <div class="card-title">Se a sua rotina hoje é assim…</div>
+      <p class="card-text">
+        Você passa horas repetindo tarefas que poderiam ser automatizadas:
+      </p>
+      <ul class="list-check">
+        <li><span class="x">✖</span> Copiar e colar dados de um sistema para outro.</li>
+        <li><span class="x">✖</span> Baixar relatórios todos os dias manualmente.</li>
+        <li><span class="x">✖</span> Preencher cadastros um por um em formulários web.</li>
+        <li><span class="x">✖</span> Organizar planilhas gigantes sem nenhum script ajudando.</li>
+      </ul>
+    </div>
+
+    <div class="card fade-left">
+      <div class="card-title">Ela pode ficar assim…</div>
+      <p class="card-text">
+        Com automações rodando no seu computador ou servidor, você:
+      </p>
+      <ul class="list-check">
+        <li><span class="check">✔</span> Libera tempo para pensar em melhorias, e não em cliques.</li>
+        <li><span class="check">✔</span> Entrega mais resultado com menos desgaste.</li>
+        <li><span class="check">✔</span> Ganha destaque por resolver problemas de verdade.</li>
+        <li><span class="check">✔</span> Cria base sólida para crescer em tecnologia e dados.</li>
+        <li><span class="check">✔</span> Inicie um movimento de automatização em seu departamento.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM É -->
+<section class="section" id="para-quem">
+  <h2 class="section-title fade-up">Para quem é a Automatize Academy?</h2>
+  <p class="section-subtitle fade-up">
+    Feito para quem vive a rotina corporativa, sofre com tarefas repetitivas
+    e quer usar tecnologia de forma prática para ganhar tempo e relevância.
+  </p>
+
+  <div class="pill-row fade-up">
+    <div class="pill-outline">Área administrativa, financeira ou operacional</div>
+    <div class="pill-outline">Analistas, assistentes, coordenação</div>
+    <div class="pill-outline">Entre 20 e 30 anos (principal público)</div>
+    <div class="pill-outline">Não precisa saber programar</div>
+    <div class="pill-outline">Vontade de aprender na prática</div>
+  </div>
+
+  <ul class="list-check fade-up">
+    <li><span class="check">✔</span> Se você já pensou “não é possível que eu tenha que fazer isso tudo na mão…”, esse curso é para você.</li>
+    <li><span class="check">✔</span> Se você quer usar programação para resolver problemas reais, e não só assistir aulas teóricas, você está no lugar certo.</li>
+  </ul>
+</section>
+
+<!-- CONTEÚDO / MÓDULOS -->
+<section class="section" id="conteudo">
+  <h2 class="section-title fade-up">Conteúdo do curso: Automação na prática com Python + Selenium</h2>
+  <p class="section-subtitle fade-up">
+    Uma trilha pensada para levar você do zero até a criação de automações reais
+    para o seu trabalho, sem pular etapas e sem excesso de teoria.
+  </p>
+
+  <div class="modules-grid">
+    <div class="module fade-up">
+      <div class="module-tag">Módulo 1</div>
+      <div class="module-title">Fundamentos de lógica e Python</div>
+      <p>
+        Instalação do ambiente, primeiros scripts, variáveis, condições, laços e funções –
+        sempre conectando com exemplos do dia a dia corporativo.
+      </p>
+    </div>
+
+    <div class="module fade-up">
+      <div class="module-tag">Módulo 2</div>
+      <div class="module-title">Automação de arquivos e planilhas</div>
+      <p>
+        Leitura e escrita de CSV/Excel, organização de dados, geração de relatórios
+        e preparação de informações para automações com Selenium.
+      </p>
+    </div>
+
+    <div class="module fade-up">
+      <div class="module-tag">Módulo 3</div>
+      <div class="module-title">Selenium na prática</div>
+      <p>
+        Seletores, cliques, preenchimento de campos, login automático,
+        navegação entre páginas, tratamento de erros e boas práticas.
+      </p>
+    </div>
+
+    <div class="module fade-up">
+      <div class="module-tag">Módulo 4</div>
+      <div class="module-title">Projetos de automação de rotina</div>
+      <p>
+        Construção de robôs para baixar relatórios, preencher formulários em massa,
+        organizar dados e conectar múltiplos sistemas.
+      </p>
+    </div>
+
+    <div class="module fade-up">
+      <div class="module-tag">Módulo 5</div>
+      <div class="module-title">Rodando suas automações no dia a dia</div>
+      <p>
+        Agendamento de rotinas, boas práticas de versionamento e como estruturar
+        um pequeno “ecossistema” de automações pessoais.
+      </p>
+    </div>
+
+    <div class="module fade-up">
+      <div class="module-tag">Módulo 6</div>
+      <div class="module-title">Portfólio e próximos passos</div>
+      <p>
+        Como apresentar seus projetos, documentar suas automações e usar isso
+        para crescer na empresa ou buscar novas oportunidades.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE INCLUI / BÔNUS -->
+<section class="section" id="inclui">
+  <h2 class="section-title fade-up">O que você recebe ao se inscrever</h2>
+  <p class="section-subtitle fade-up">
+    Mais do que aulas: você leva uma base de automação pronta para adaptar à sua rotina.
+  </p>
+
+  <div class="includes fade-up">
+    <div>
+      <ul class="includes-list">
+        <li><span class="check">✔</span> Acesso completo ao curso “Automação na prática com Python + Selenium”.</li>
+        <li><span class="check">✔</span> Atualizações futuras do conteúdo durante o período de acesso.</li>
+        <li><span class="check">✔</span> Códigos comentados para você copiar, adaptar e rodar no seu contexto.</li>
+        <li><span class="check">✔</span> Projetos guiados passo a passo (download de relatórios, cadastros, planilhas, etc.).</li>
+        <li><span class="check">✔</span> Orientações para montar seu portfólio de automações.</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="bonus-tag">Bônus</div>
+      <div class="bonus-card">
+        <strong>Pacote de templates de automação</strong><br>
+        Modelos de scripts prontos para:
+        <ul style="margin-top: 0.4rem; padding-left: 1.1rem;">
+          <li>Login automático em sistemas internos.</li>
+          <li>Preenchimento de formulários web com dados de Excel.</li>
+          <li>Leitura e limpeza de planilhas bagunçadas.</li>
+        </ul>
+        <div style="margin-top: 0.5rem; font-size: 0.8rem;">
+          Use como base para criar sua própria “biblioteca de robôs”.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUTOR -->
+<section class="section" id="instrutor">
+  <h2 class="section-title fade-up">Quem vai te guiar nessa jornada</h2>
+  <p class="section-subtitle fade-up">
+    A Automatize Academy nasceu da necessidade real de automatizar processos
+    no mundo corporativo e ganhar tempo para o que realmente importa.
+  </p>
+
+  <div class="instructor fade-up">
+    <div>
+      <div class="instructor-name">Lucas Pequeno Sterzeck</div>
+      <div class="instructor-role">Fundador da Automatize Academy • Automação & TI</div>
+      <p>
+        Comecei a automatizar por necessidade, percebendo que grande parte do meu
+        tempo era consumido por tarefas manuais e repetitivas. 
+      </p>
+      <p>
+        Com o tempo, fui aprimorando minhas habilidades em programação e 
+        automação de processos, especialmente com Python e Selenium.
+      </p>
+      <p>
+        A ideia não é só ensinar Python, mas mostrar como usar essas ferramentas
+        para resolver problemas reais e construir uma carreira blidada com ajuda da tecnologia.
+      </p>
+    </div>
+    <div class="instructor-photo fade-left" style="background: none; padding: 0;">
+      <img src="img/instrutor.png" alt="Foto do instrutor" class="foto-instrutor">
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <h2 class="section-title fade-up">Perguntas frequentes</h2>
+
+  <div class="faq-item fade-up">
+    <div class="faq-q">Preciso saber programar para acompanhar o curso?</div>
+    <div class="faq-a">
+      Não. O curso começa do zero e te guia pelos conceitos essenciais
+      de forma prática. O foco é sempre em resolver problemas reais,
+      não em ficar preso em teoria.
+    </div>
+  </div>
+
+  <div class="faq-item fade-up">
+    <div class="faq-q">Quanto tempo preciso por semana?</div>
+    <div class="faq-a">
+      Com 3 a 5 horas semanais você consegue assistir as aulas, praticar
+      e desenvolver os projetos com tranquilidade.
+    </div>
+  </div>
+
+  <div class="faq-item fade-up">
+    <div class="faq-q">Vou conseguir aplicar isso no meu trabalho atual?</div>
+    <div class="faq-a">
+      Sim. Os exemplos são todos inspirados em rotinas de escritório:
+      planilhas, sistemas internos, cadastros, relatórios e organização de dados.
+    </div>
+  </div>
+
+  <div class="faq-item fade-up">
+    <div class="faq-q">Por quanto tempo terei acesso ao curso?</div>
+    <div class="faq-a">
+      Aqui você define sua política: acesso por X meses ou vitalício,
+      com ou sem acesso a futuras atualizações.
+    </div>
+  </div>
+
+  <div class="faq-item fade-up">
+    <div class="faq-q">O curso tem suporte para dúvidas?</div>
+    <div class="faq-a">
+      Você também define aqui: canal de suporte (WhatsApp, Telegram,
+      comunidade de alunos, e-mail, etc.) e como funciona o atendimento.
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA / PREÇO -->
+<section class="pricing-section" id="oferta">
+  <div class="pricing-inner fade-up">
+    <div>
+      <div class="pricing-title">Invista em automação e multiplique seu tempo</div>
+      <div class="pricing-subtitle">
+        Pense quanto vale, em reais e em qualidade de vida, recuperar horas por semana
+        que hoje são gastas em tarefas repetitivas.
+      </div>
+
+      <ul class="pricing-list">
+        <li><span class="check">✔</span> Acesso completo ao curso de automação com Python + Selenium.</li>
+        <li><span class="check">✔</span> Atualizações do conteúdo durante o período de acesso.</li>
+        <li><span class="check">✔</span> Templates de automação para você adaptar à sua realidade.</li>
+        <li><span class="check">✔</span> Projetos reais para montar seu portfólio.</li>
+      </ul>
+    </div>
+
+    <div class="price-card fade-left">
+      <div class="price-label">Oferta de lançamento</div>
+      <div class="price-old">De R$ 997,00</div>
+      <div class="price-main">R$ 497,00</div>
+      <div class="price-installments">
+        ou em até 12x* no cartão, dependendo da plataforma de pagamento.
+      </div>
+
+      <a href="#" class="btn-primary btn-price">Quero entrar na próxima turma →</a>
+
+      <div class="price-cta">
+        <span>*Simulação de parcelamento a ser configurada na sua plataforma de pagamento.</span>
+        <span>Vagas limitadas para manter o suporte próximo e prático.</span>
+      </div>
+
+      <div class="price-note">
+        Ao se inscrever, você receberá os dados de acesso diretamente no seu e-mail.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="section cta-final fade-up">
+  <h2 class="section-title">Pronto para automatizar seu trabalho?</h2>
+  <p>
+    Se você está cansado de viver preso em tarefas manuais e quer usar tecnologia para
+    ganhar tempo e relevância, a Automatize Academy é o próximo passo.
+  </p>
+  <a href="#oferta" class="btn-primary">Quero fazer parte da Automatize Academy →</a>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <span>© <span id="year"></span> Automatize Academy. Todos os direitos reservados.</span>
+    <span>Escola prática em Automação e TI.</span>
+  </div>
+</footer>
+
+<script>
+  // ano atual no rodapé
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // animações de scroll (tipo curson8n)
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    },
+    { threshold: 0.18 }
+  );
+
+  document
+    .querySelectorAll(".fade-up, .fade-left, .fade-right, .fade-in")
+    .forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
