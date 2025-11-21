@@ -100,6 +100,8 @@
       color: var(--primary);
     }
 
+
+
     .brand-text-sub {
       font-size: 0.78rem;
       color: var(--muted);
@@ -111,6 +113,46 @@
       gap: 0.75rem;
       font-size: 0.86rem;
     }
+
+      .comparison-table {
+    margin-top: 2rem;
+    margin-bottom: 2.5rem;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(148,163,184,0.25);
+  }
+
+  .comparison-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 0.9rem;
+  }
+
+  .comparison-table th {
+    background: #f3f4f6;
+    color: #374151;
+    text-align: left;
+    padding: 0.9rem 1rem;
+    font-family: 'Montserrat';
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .comparison-table td {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid rgba(148,163,184,0.25);
+  }
+
+  .comp-bad {
+    color: #dc2626;
+    font-weight: 700;
+  }
+
+  .comp-good {
+    color: #16a34a;
+    font-weight: 700;
+  }
 
     .nav-links a {
       padding: 0.25rem 0.6rem;
@@ -535,90 +577,238 @@
 
     /* Pricing / Oferta */
     .pricing-section {
-      background: var(--bg-dark);
-      color: #e5e7eb;
+      background: #f4f6f8;
+      padding: 4rem 1.25rem;
     }
 
-    .pricing-inner {
-      max-width: var(--max-width);
+    .pricing-wrapper {
+      max-width: 820px;
       margin: 0 auto;
-      padding: 3rem 1.25rem 3.3rem;
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: 2rem;
-      align-items: center;
+      text-align: center;
     }
 
-    .pricing-title {
+    .pricing-wrapper h2 {
       font-family: 'Montserrat', sans-serif;
-      font-size: 1.9rem;
-      font-weight: 600;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #111827;
       margin-bottom: 0.6rem;
     }
 
-    .pricing-subtitle {
-      font-size: 0.96rem;
-      color: #9ca3af;
-      margin-bottom: 1.6rem;
+    .pricing-wrapper p {
+      color: #6b7280;
+      margin-bottom: 2rem;
+      font-size: 1rem;
     }
 
-    .pricing-list {
-      list-style: none;
-      font-size: 0.9rem;
-      color: #e5e7eb;
-    }
-
-    .pricing-list li {
-      display: flex;
-      gap: 0.6rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .pricing-list span {
-      color: #22c55e;
-      margin-top: 0.1rem;
-    }
-
-    .price-card {
-      background: #020617;
-      border-radius: 16px;
-      border: 1px solid rgba(148, 163, 184, 0.7);
-      padding: 1.4rem 1.5rem;
-    }
-
-    .price-label {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #9ca3af;
-      margin-bottom: 0.4rem;
-    }
-
-    .price-main {
-      font-size: 2.1rem;
-      font-weight: 700;
-      font-family: 'Montserrat', sans-serif;
-      margin-bottom: 0.3rem;
-    }
-
-    .price-installments {
-      font-size: 0.9rem;
-      color: #9ca3af;
-      margin-bottom: 0.8rem;
+    .pricing-card {
+      background: white;
+      border-radius: 18px;
+      padding: 2rem 2rem 2.3rem;
+      border: 1px solid rgba(148,163,184,0.35);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+      max-width: 420px;
+      margin: 0 auto;
+      text-align: left;
     }
 
     .price-old {
-      font-size: 0.85rem;
+      font-size: 1rem;
       color: #9ca3af;
       text-decoration: line-through;
       margin-bottom: 0.2rem;
     }
 
-    .price-note {
-      font-size: 0.8rem;
-      color: #9ca3af;
-      margin-top: 0.7rem;
+    .price-main {
+      font-size: 2.6rem;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      color: #111827;
+      margin-bottom: 0.3rem;
     }
+
+    .price-installments {
+      font-size: 0.95rem;
+      color: #6b7280;
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-benefits {
+      list-style: none;
+      margin-bottom: 1.8rem;
+      padding-left: 0;
+    }
+
+    .pricing-benefits li {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 0.4rem;
+      color: #374151;
+      font-size: 0.93rem;
+    }
+
+    .pricing-benefits span {
+      color: #22c55e;
+      font-weight: 700;
+    }
+
+      /* GRID DA SEÇÃO DE OFERTA COM DOIS CARDS */
+  .pricing-grid {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+    padding-top: 1rem;
+  }
+
+  /* CARD GENÉRICO */
+  .offer-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    border: 1px solid rgba(148,163,184,0.35);
+    padding: 2rem 2rem 2.5rem;
+  }
+
+  /* CARD DE OUTROS CURSOS */
+  .other-courses-card {
+    background: #f9fafb;
+    border-left: 6px solid #dc2626;
+  }
+
+  .other-courses-title {
+    font-family: 'Montserrat';
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #111827;
+  }
+
+  .other-courses-bad {
+    color: #dc2626;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .other-courses-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 1rem;
+  }
+
+  .other-courses-list li {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 0.4rem;
+    color: #6b7280;
+  }
+
+  /* CARD DO SEU CURSO */
+  .price-card-new {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid rgba(148,163,184,0.35);
+    padding: 2rem 2rem 2.3rem;
+    text-align: left;
+  }
+
+  .price-old {
+    font-size: 1rem;
+    color: #9ca3af;
+    text-decoration: line-through;
+    margin-bottom: 0.4rem;
+  }
+
+  .price-main {
+    font-size: 2.6rem;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    color: #111827;
+    margin-bottom: 0.3rem;
+  }
+
+  .price-installments {
+    font-size: 0.95rem;
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+  }
+
+  .pricing-benefits {
+    list-style: none;
+    margin-bottom: 1.8rem;
+    padding-left: 0;
+  }
+
+  .pricing-benefits li {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 0.4rem;
+    color: #374151;
+    font-size: 0.93rem;
+  }
+
+  .pricing-benefits span {
+    color: #22c55e;
+    font-weight: 700;
+  }
+
+  .btn-pricing {
+    width: 100%;
+    padding: 1rem 0;
+    border-radius: 999px;
+    background: #1E88E5;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    display: block;
+    text-align: center;
+    margin-bottom: 1rem;
+    transition: background .15s ease;
+  }
+
+  .btn-pricing:hover {
+    background: #1669c1;
+  }
+
+  .price-note {
+    font-size: 0.82rem;
+    color: #6b7280;
+  }
+
+  /* RESPONSIVO */
+  @media (max-width: 860px) {
+    .pricing-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+    .btn-pricing {
+      width: 100%;
+      padding: 1rem 0;
+      border-radius: 999px;
+      background: #1E88E5;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      display: block;
+      text-align: center;
+      margin-bottom: 1rem;
+      transition: background .15s ease;
+    }
+
+    .btn-pricing:hover {
+      background: #1669c1;
+    }
+
+    .price-note {
+      font-size: 0.82rem;
+      color: #6b7280;
+    }
+
 
     .price-cta {
       margin-top: 0.9rem;
@@ -672,9 +862,7 @@
       gap: 0.8rem;
     }
 
-    /* =============================
-       ANIMAÇÕES DE APARIÇÃO
-       ============================= */
+    /* ANIMAÇÕES DE APARIÇÃO */
     .fade-up,
     .fade-left,
     .fade-right,
@@ -739,19 +927,13 @@
 <header>
   <div class="nav">
     <div class="brand">
-      <img src="img/loog-png.png" alt="Logo Automatize Academy" class="brand-logo-img">
+      <img src="img/logo-png.png" alt="Logo Automatize Academy" class="brand-logo-img">
       <div>
         <div class="brand-text-title">Automatize Academy</div>
         <div class="brand-text-sub">Escola prática em Automação e TI</div>
       </div>
     </div>
     <nav class="nav-links">
-      <!-- <a href="#inicio">Início</a>
-      <a href="#para-quem">Para quem é</a>
-      <a href="#conteudo">Conteúdo</a>
-      <a href="#inclui">O que você recebe</a>
-      <a href="#instrutor">Instrutor</a>
-      <a href="#faq">FAQ</a>-->
       <a href="#oferta" class="nav-cta">Quero me inscrever</a>
     </nav>
   </div>
@@ -864,9 +1046,8 @@ print("Relatório baixado com sucesso ✅")
   </p>
 
   <div class="pill-row fade-up">
-    <div class="pill-outline">Área administrativa, financeira ou operacional</div>
-    <div class="pill-outline">Analistas, assistentes, coordenação</div>
-    <div class="pill-outline">Entre 20 e 30 anos (principal público)</div>
+    <div class="pill-outline">Área administrativa, financeira ou logistica</div>
+    <div class="pill-outline">Analistas e assistentes</div>
     <div class="pill-outline">Não precisa saber programar</div>
     <div class="pill-outline">Vontade de aprender na prática</div>
   </div>
@@ -879,7 +1060,7 @@ print("Relatório baixado com sucesso ✅")
 
 <!-- CONTEÚDO / MÓDULOS -->
 <section class="section" id="conteudo">
-  <h2 class="section-title fade-up">Conteúdo do curso: Automação na prática com Python + Selenium</h2>
+  <h2 class="section-title fade-up">Conteúdo do curso: Automação na prática com Python</h2>
   <p class="section-subtitle fade-up">
     Uma trilha pensada para levar você do zero até a criação de automações reais
     para o seu trabalho, sem pular etapas e sem excesso de teoria.
@@ -888,25 +1069,24 @@ print("Relatório baixado com sucesso ✅")
   <div class="modules-grid">
     <div class="module fade-up">
       <div class="module-tag">Módulo 1</div>
-      <div class="module-title">Fundamentos de lógica e Python</div>
+      <div class="module-title">Fundamentos de lógica em Python</div>
       <p>
-        Instalação do ambiente, primeiros scripts, variáveis, condições, laços e funções –
+        Primeiros passos em scripts, variáveis, condições, laços e funções
         sempre conectando com exemplos do dia a dia corporativo.
       </p>
     </div>
 
     <div class="module fade-up">
       <div class="module-tag">Módulo 2</div>
-      <div class="module-title">Automação de arquivos e planilhas</div>
+      <div class="module-title">Inicializando o Setup</div>
       <p>
-        Leitura e escrita de CSV/Excel, organização de dados, geração de relatórios
-        e preparação de informações para automações com Selenium.
+        Instalação do Python e VSCode
       </p>
     </div>
 
     <div class="module fade-up">
       <div class="module-tag">Módulo 3</div>
-      <div class="module-title">Selenium na prática</div>
+      <div class="module-title">Aprendendo Selenium na prática</div>
       <p>
         Seletores, cliques, preenchimento de campos, login automático,
         navegação entre páginas, tratamento de erros e boas práticas.
@@ -919,24 +1099,6 @@ print("Relatório baixado com sucesso ✅")
       <p>
         Construção de robôs para baixar relatórios, preencher formulários em massa,
         organizar dados e conectar múltiplos sistemas.
-      </p>
-    </div>
-
-    <div class="module fade-up">
-      <div class="module-tag">Módulo 5</div>
-      <div class="module-title">Rodando suas automações no dia a dia</div>
-      <p>
-        Agendamento de rotinas, boas práticas de versionamento e como estruturar
-        um pequeno “ecossistema” de automações pessoais.
-      </p>
-    </div>
-
-    <div class="module fade-up">
-      <div class="module-tag">Módulo 6</div>
-      <div class="module-title">Portfólio e próximos passos</div>
-      <p>
-        Como apresentar seus projetos, documentar suas automações e usar isso
-        para crescer na empresa ou buscar novas oportunidades.
       </p>
     </div>
   </div>
@@ -1041,58 +1203,69 @@ print("Relatório baixado com sucesso ✅")
   <div class="faq-item fade-up">
     <div class="faq-q">Por quanto tempo terei acesso ao curso?</div>
     <div class="faq-a">
-      Aqui você define sua política: acesso por X meses ou vitalício,
-      com ou sem acesso a futuras atualizações.
+      O acesso será vitalício, e o curso suportara 
+      futuras atualizações sem custo adicional.
     </div>
   </div>
 
   <div class="faq-item fade-up">
     <div class="faq-q">O curso tem suporte para dúvidas?</div>
     <div class="faq-a">
-      Você também define aqui: canal de suporte (WhatsApp, Telegram,
-      comunidade de alunos, e-mail, etc.) e como funciona o atendimento.
+      Entre em nossa comunidade no WhatsApp onde
+      você poderá tirar suas dúvidas.
     </div>
   </div>
 </section>
 
 <!-- OFERTA / PREÇO -->
+<!-- OFERTA / PREÇO -->
 <section class="pricing-section" id="oferta">
-  <div class="pricing-inner fade-up">
-    <div>
-      <div class="pricing-title">Invista em automação e multiplique seu tempo</div>
-      <div class="pricing-subtitle">
-        Pense quanto vale, em reais e em qualidade de vida, recuperar horas por semana
-        que hoje são gastas em tarefas repetitivas.
-      </div>
 
-      <ul class="pricing-list">
-        <li><span class="check">✔</span> Acesso completo ao curso de automação com Python + Selenium.</li>
-        <li><span class="check">✔</span> Atualizações do conteúdo durante o período de acesso.</li>
-        <li><span class="check">✔</span> Templates de automação para você adaptar à sua realidade.</li>
-        <li><span class="check">✔</span> Projetos reais para montar seu portfólio.</li>
+  <div class="pricing-wrapper fade-up">
+    <h2>Invista em automação e multiplique seu tempo</h2>
+    <p>Recupere dezenas de horas por mês eliminando tarefas manuais com Python e automação prática.</p>
+  </div>
+
+  <div class="pricing-grid fade-up">
+
+    <!-- CARD OUTROS CURSOS -->
+    <div class="offer-card other-courses-card fade-up">
+      <div class="other-courses-title">Outros cursos no mercado</div>
+      <div class="other-courses-bad">R$ 1.000,00 a R$ 2.000,00</div>
+
+      <ul class="other-courses-list">
+        <li>✖ Conteúdo muito teórico</li>
+        <li>✖ Pouco foco em tarefas reais de trabalho</li>
+        <li>✖ Sem templates prontos de automação</li>
+        <li>✖ Sem projetos aplicados</li>
+        <li>✖ Suporte limitado ou inexistente</li>
       </ul>
     </div>
 
-    <div class="price-card fade-left">
-      <div class="price-label">Oferta de lançamento</div>
+    <!-- CARD DO SEU CURSO -->
+    <div class="offer-card price-card-new fade-up">
+
       <div class="price-old">De R$ 997,00</div>
-      <div class="price-main">R$ 497,00</div>
-      <div class="price-installments">
-        ou em até 12x* no cartão, dependendo da plataforma de pagamento.
-      </div>
+      <div class="price-main">R$ 297,00</div>
+      <div class="price-installments">ou em até 12x no cartão</div>
 
-      <a href="#" class="btn-primary btn-price">Quero entrar na próxima turma →</a>
+      <ul class="pricing-benefits">
+        <li><span>✔</span> Acesso vitalício ao curso completo</li>
+        <li><span>✔</span> Templates profissionais de automação</li>
+        <li><span>✔</span> Projetos reais usados em empresas</li>
+        <li><span>✔</span> Comunidade no WhatsApp</li>
+        <li><span>✔</span> Atualizações sem custo adicional</li>
+      </ul>
 
-      <div class="price-cta">
-        <span>*Simulação de parcelamento a ser configurada na sua plataforma de pagamento.</span>
-        <span>Vagas limitadas para manter o suporte próximo e prático.</span>
-      </div>
+      <a href="#" class="btn-pricing">Quero entrar agora →</a>
 
       <div class="price-note">
-        Ao se inscrever, você receberá os dados de acesso diretamente no seu e-mail.
+        Após a compra você receberá os dados de acesso diretamente no seu e-mail.
       </div>
     </div>
+
   </div>
+
 </section>
 
 <!-- CTA FINAL -->
@@ -1102,7 +1275,7 @@ print("Relatório baixado com sucesso ✅")
     Se você está cansado de viver preso em tarefas manuais e quer usar tecnologia para
     ganhar tempo e relevância, a Automatize Academy é o próximo passo.
   </p>
-  <a href="#oferta" class="btn-primary">Quero fazer parte da Automatize Academy →</a>
+  <!-- <a href="#oferta" class="btn-primary">Quero fazer parte da Automatize Academy →</a> -->
 </section>
 
 <footer>
